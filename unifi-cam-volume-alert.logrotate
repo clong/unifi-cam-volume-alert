@@ -1,0 +1,9 @@
+/var/log/unifi-cam-volume-alert.log {
+    daily
+    rotate 14
+    missingok
+    notifempty
+    compress
+    delaycompress
+    copytruncate
+}

@@ -1,12 +1,28 @@
 [Unit]
-Description=Script to monitor an RTSP stream for volume
-After=network.target
+Description=Monitor an RTSP camera stream for loud audio events
+Wants=network-online.target
+After=network-online.target
 
 [Service]
 Type=simple
+WorkingDirectory=/opt/unifi-cam-volume-alert
+EnvironmentFile=-/etc/default/unifi-cam-volume-alert
 ExecStart=/opt/unifi-cam-volume-alert/unifi_volume_alert.sh
-Restart=always
-RestartSec=5
+Restart=on-failure
+RestartSec=10s
+StartLimitIntervalSec=5min
+StartLimitBurst=12
+TimeoutStopSec=20s
+KillSignal=SIGTERM
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/log
+
+StandardOutput=journal
+StandardError=journal
 
 [Install]
 WantedBy=multi-user.target
